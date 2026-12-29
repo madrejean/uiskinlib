@@ -1,0 +1,9 @@
+{
+    "id": "uiskinlib",
+    "authors": [
+        "madrejean"
+    ],
+    "config": {
+        "scripts_path": "uiskins"
+    }
+}
