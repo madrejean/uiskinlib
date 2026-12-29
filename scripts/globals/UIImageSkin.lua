@@ -1,4 +1,5 @@
 ---@class UIImageSkin : UISkin
+---@field use_accurate_frame_speed boolean # Whether to replicate the way Deltarune animates its boxes (the more of them on screen, the faster they all animate). Defaults to true.
 local UIImageSkin, super = Class("UISkin", "UIImageSkin")
 
 function UIImageSkin:init(box, texture_path, ...)
@@ -27,6 +28,8 @@ function UIImageSkin:init(box, texture_path, ...)
     self.bottom_left_frame  = 1
     self.bottom_right_frame = 1
     self.fill_frame         = 1
+
+    self.use_accurate_frame_speed = true
 end
 
 function UIImageSkin:getPaddingLeft()
@@ -53,7 +56,7 @@ function UIImageSkin:update()
     super.update(self)
 
     if self:shouldAnimate() then
-        if self.box.parent then
+        if self.box.parent and self.use_accurate_frame_speed then
             self.box.parent.uibox_frame = (self.box.parent.uibox_frame or 0) + DTMULT
             self.frame = self.box.parent.uibox_frame
         else
